@@ -26,7 +26,20 @@
             height: 100%;
         }
 
-        /* Título do ambiente */
+        /* LOGO */
+        #logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 20;
+
+            width: 110px;
+            height: auto;
+
+            object-fit: contain;
+        }
+
+        /* TÍTULO */
         #title {
             position: absolute;
             bottom: 25px;
@@ -36,6 +49,7 @@
 
             color: white;
             background: rgba(0, 0, 0, 0.45);
+
             padding: 9px 20px;
             border-radius: 6px;
 
@@ -46,12 +60,12 @@
             backdrop-filter: blur(5px);
         }
 
-        /* Esconde os controles padrão */
+        /* ESCONDE CONTROLES PADRÃO */
         .pnlm-controls-container {
             display: none !important;
         }
 
-        /* Botão de tela cheia */
+        /* TELA CHEIA */
         #fullscreen {
             position: absolute;
             bottom: 20px;
@@ -84,6 +98,8 @@
 <body>
 
 <div id="viewer"></div>
+
+<img id="logo" src="logo.png" alt="Logo">
 
 <div id="title">Banheiro Suíte</div>
 
