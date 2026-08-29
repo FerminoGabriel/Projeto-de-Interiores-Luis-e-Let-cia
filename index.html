@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Banheiro da Suíte — Projeto de Interiores</title>
+    <title>Banheiro Suíte</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+    >
 
     <style>
         html, body {
@@ -21,48 +26,90 @@
             height: 100%;
         }
 
+        /* Título do ambiente */
         #title {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
             z-index: 10;
+
             color: white;
-            background: rgba(0,0,0,0.45);
-            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 9px 20px;
             border-radius: 6px;
+
             font-size: 18px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+
             backdrop-filter: blur(5px);
+        }
+
+        /* Esconde os controles padrão */
+        .pnlm-controls-container {
+            display: none !important;
+        }
+
+        /* Botão de tela cheia */
+        #fullscreen {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 20;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+            border-radius: 6px;
+
+            background: rgba(0, 0, 0, 0.55);
+            color: white;
+
+            font-size: 22px;
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #fullscreen:hover {
+            background: rgba(0, 0, 0, 0.75);
         }
     </style>
 </head>
 
 <body>
 
-<div id="title">Banheiro Suíte</div>
-
 <div id="viewer"></div>
 
+<div id="title">Banheiro Suíte</div>
+
+<button id="fullscreen" aria-label="Tela cheia">⛶</button>
+
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
-/>
 
 <script>
-    pannellum.viewer('viewer', {
-        "type": "equirectangular",
+    const viewer = pannellum.viewer('viewer', {
+        type: 'equirectangular',
 
-        "panorama": "360.effectsResult.png",
+        panorama: '360.effectsResult.png',
 
-        "autoLoad": true,
+        autoLoad: true,
 
-        "showControls": true,
+        showControls: false,
 
-        "hfov": 100,
+        hfov: 100,
 
-        "pitch": 0,
+        pitch: 0,
 
-        "yaw": 0
+        yaw: 0
+    });
+
+    document.getElementById('fullscreen').addEventListener('click', function () {
+        viewer.toggleFullscreen();
     });
 </script>
 
